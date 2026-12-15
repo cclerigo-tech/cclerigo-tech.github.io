@@ -1,0 +1,32 @@
+:root{--ink:#1b1f24;--muted:#5a6570;--line:#dfe3e8;--bg:#fbfaf8;--card:#fff;--accent:#1f5f5b;--accent-ink:#fff}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.9rem;flex-wrap:wrap}
+header.site a.brand{font-weight:700;text-decoration:none;color:var(--ink)}
+nav a{margin-left:1rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1{font-size:2rem;line-height:1.2;margin:2.2rem 0 .6rem}
+h2{font-size:1.3rem;margin:2.2rem 0 .6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .3rem}
+.lead{font-size:1.15rem;color:var(--muted);margin-top:0}
+.answer{border-left:4px solid var(--accent);background:var(--card);padding:.9rem 1.1rem;margin:1.4rem 0;border-radius:0 6px 6px 0}
+.cards{display:grid;gap:1rem;margin:1.2rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem}
+.card h3{margin:.1rem 0 .3rem}
+.card p{margin:.3rem 0}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;color:var(--muted);margin-right:.4rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}
+.btn{display:inline-block;padding:.55rem 1rem;border-radius:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600}
+dl.facts{display:grid;grid-template-columns:9rem 1fr;gap:.3rem 1rem;margin:1rem 0}
+dl.facts dt{color:var(--muted)}
+dl.facts dd{margin:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:600}
+footer.site{border-top:1px solid var(--line);margin-top:3rem;padding:1.4rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+.crumbs{font-size:.9rem;color:var(--muted);margin-top:1.4rem}
+.note{color:var(--muted);font-size:.92rem}
+@media (max-width:34rem){dl.facts{grid-template-columns:1fr}nav a{margin-left:.7rem}}

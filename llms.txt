@@ -1,0 +1,18 @@
+# Catia Clerigo
+
+> AI transformation and account management professional in travel technology, based in Madrid. 17+ years in sales and account management; about two years designing, testing and launching AI workflows and agents.
+
+## Pages
+- [Home](https://cclerigo-tech.github.io/): summary, projects and FAQ
+- [About](https://cclerigo-tech.github.io/about/): experience, results, training, education, languages and what she is looking for
+
+## Projects
+- [Account Management AI Agent](https://cclerigo-tech.github.io/projects/account-management-agent/): An AI agent that supports key account managers with weekly planning, account summaries and commercially relevant news.
+- [AI-Powered Operational Email Categorisation](https://cclerigo-tech.github.io/projects/email-categorisation/): A human-in-the-loop AI workflow that categorises high-volume operational email and supports routing, to cut repetitive administrative effort.
+- [All Starts With Me: an employee app to raise NPS](https://cclerigo-tech.github.io/projects/all-starts-with-me/): An app for customer-facing employees, born as an employee idea in Iberia's innovation competition, with more than 2,000 registered active users within 12 months.
+- [AI Career Intelligence Platform](https://cclerigo-tech.github.io/projects/career-intelligence-platform/): An AI-powered career decision-support product, built as a working end-to-end prototype and submitted to OpenAI Build Week.
+- [AI Job Intelligence System](https://cclerigo-tech.github.io/projects/job-intelligence/): An end-to-end AI workflow that turns job-market data into prioritised application decisions, delivered as a dashboard and an email brief.
+- [AI Agent Team for a live digital product](https://cclerigo-tech.github.io/projects/ai-agent-team/): A team of seven AI agents supporting the ongoing development of a live, AI-powered career risk assessment product, with human approval for publishing and spending.
+
+## Contact
+- LinkedIn: https://www.linkedin.com/in/catiaclerigo/
