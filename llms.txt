@@ -4,7 +4,8 @@
 
 ## Pages
 - [Home](https://cclerigo-tech.github.io/): summary, projects and FAQ
-- [About](https://cclerigo-tech.github.io/about/): experience, results, training, education, languages and what she is looking for
+- [How I work with AI](https://cclerigo-tech.github.io/how-i-work-with-ai/): method, principle, tools and capabilities (updated 15 December 2026)
+- [About](https://cclerigo-tech.github.io/about/): experience, results, training, education, languages, roles she fits and what she is looking for
 
 ## Projects
 - [Account Management AI Agent](https://cclerigo-tech.github.io/projects/account-management-agent/): An AI agent that supports key account managers with weekly planning, account summaries and commercially relevant news.
