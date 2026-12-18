@@ -13,9 +13,9 @@
 <meta name="author" content="Catia Clerigo">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "AI Job Intelligence System", "description": "An end-to-end AI workflow that turns job-market data into prioritised application decisions, delivered as a dashboard and an email brief.", "url": "https://cclerigo-tech.github.io/projects/job-intelligence/", "inLanguage": "en", "author": {"@id": "https://cclerigo-tech.github.io/#person"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the AI Job Intelligence System do?", "acceptedAnswer": {"@type": "Answer", "text": "It discovers, filters, de-duplicates and scores jobs with AI, prioritises them, reports on a dashboard, supports CV tailoring and emails an executive brief of the jobs prioritised for application."}}, {"@type": "Question", "name": "Which tools does it use?", "acceptedAnswer": {"@type": "Answer", "text": "Apify, n8n, OpenAI and Google Sheets, with AI scoring and automated email."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the AI Job Intelligence System do?", "acceptedAnswer": {"@type": "Answer", "text": "It discovers, filters, de-duplicates and scores jobs with AI, prioritises them, reports on a dashboard, supports CV tailoring and emails an executive brief of the jobs prioritised for application."}}, {"@type": "Question", "name": "How does the scoring work?", "acceptedAnswer": {"@type": "Answer", "text": "GPT-5 scores each job from 0 to 100 on fit with verified experience, with mandatory requirements taking precedence. APPLY needs at least 75, CONSIDER flags an unresolved requirement and SKIP is below 60. The final decision is human."}}, {"@type": "Question", "name": "Which tools does it use?", "acceptedAnswer": {"@type": "Answer", "text": "Apify, n8n, OpenAI and Google Sheets, with AI scoring and automated email."}}, {"@type": "Question", "name": "What results has it produced?", "acceptedAnswer": {"@type": "Answer", "text": "Over 12 weeks (20 August to 6 November 2026) it saved an estimated 19h55 of review time, about 60%: 13h05 with the system against 33h00 to review manually the 132 offers that reach my review (no extrapolation). These are self-confirmed time estimates, not a financial return."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cclerigo-tech.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Job Intelligence System", "item": "https://cclerigo-tech.github.io/projects/job-intelligence/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://cclerigo-tech.github.io/#person", "name": "Catia Clerigo", "url": "https://cclerigo-tech.github.io/", "sameAs": ["https://www.linkedin.com/in/catiaclerigo/"], "jobTitle": "AI transformation and account management professional", "knowsLanguage": ["pt", "es", "en", "fr"], "knowsAbout": ["AI transformation", "AI adoption", "Account management", "Key account management", "Travel technology", "AI agents", "Workflow automation", "Human + AI", "NDC and API distribution"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://cclerigo-tech.github.io/#person", "name": "Catia Clerigo", "url": "https://cclerigo-tech.github.io/", "sameAs": ["https://www.linkedin.com/in/catiaclerigo/"], "jobTitle": "AI transformation and adoption professional", "knowsLanguage": ["pt", "es", "en", "fr"], "knowsAbout": ["AI transformation", "AI adoption", "Account management", "Key account management", "Travel technology", "AI agents", "Workflow automation", "Human + AI", "NDC and API distribution"]}</script>
 <meta property="og:image" content="https://cclerigo-tech.github.io/project-thumbnail-navy.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,19 +43,48 @@
 <dt>Tools</dt><dd>Apify · n8n · OpenAI · Google Sheets · AI scoring · automated email</dd>
 <dt>Focus</dt><dd>AI Workflow Design · Decision Intelligence · Automation · Human-in-the-Loop AI · AI Operations</dd>
 </dl>
+<p class="shows"><strong>Shows:</strong> Automation, orchestration and Human + AI operating models.<br><strong>Keywords:</strong> AI Automation · Workflow Orchestration · Human + AI Operating Model · Decision Intelligence · Human-in-the-Loop · AI Operations · Quality Measurement (KPIs).</p>
 <h2>The problem</h2>
 <p>Manual job discovery, opportunity assessment and CV tailoring require significant repetitive analysis and make it difficult to consistently focus on the highest-fit opportunities.</p>
 <h2>What I built</h2>
 <ul><li>An automated pipeline covering job discovery, filtering, deduplication, AI scoring, prioritisation, dashboard reporting and CV-tailoring support.</li><li>Each run ends by automatically sending an email executive brief of the jobs prioritised for application, so I can move directly from intelligence to action.</li><li>Human + AI model: the AI performs high-volume screening, scoring and summarisation, and I make the decisions.</li><li>Recurring workflow, running twice a week, working from a structured Master CV kept as a CSV.</li></ul>
+<h2>What it does, step by step</h2>
+<ol>
+<li><strong>Discovery.</strong> Targeted LinkedIn Jobs searches, extracted with Apify into structured records (title, employer, location, seniority, posting date, description, skills).</li>
+<li><strong>Filtering.</strong> n8n and JavaScript drop listings older than 7 days or with invalid dates, apply country and city eligibility, detect remote, hybrid, on-site or unknown work mode, and exclude mandatory language incompatibilities.</li>
+<li><strong>Deduplication and storage.</strong> The job URL is the identifier, so existing records are updated rather than repeated. Records live in Google Sheets with execution metadata.</li>
+<li><strong>AI assessment.</strong> OpenAI GPT-5 evaluates only jobs not yet analysed, against a verified candidate profile. It separates mandatory from preferred requirements and returns an AI Score and a CV Match (both 0 to 100), a recommendation, a reason, a career-fit category, strengths and skill gaps.</li>
+<li><strong>Prioritisation.</strong> APPLY needs an AI Score of at least 75 and no mandatory incompatibility. CONSIDER marks an unresolved requirement. SKIP marks a clear mismatch, scored below 60. A mandatory gap always outweighs career interest, and AI branding alone does not raise a score.</li>
+<li><strong>Dashboards and email.</strong> An operations view, a quality view and a training view of recurring skill gaps. After each run an executive brief arrives by email with execution indicators and the top three prioritised jobs.</li>
+<li><strong>Human decision.</strong> I mark each recommendation Suitable, Not Suitable or Not Confirmed, override the decision, record the rejection reason, and decide whether to apply. The original AI recommendation is kept so quality can be measured.</li>
+<li><strong>On-demand CV tailoring.</strong> For a job I select, GPT-5 drafts job-specific content from verified Master CV facts. The output is validated, built as a Word document and stored in Google Drive. I review it and submit the application myself. Nothing is sent automatically.</li>
+<li><strong>Quality measurement.</strong> The system tracks APPLY precision (suitable APPLY recommendations over those I have evaluated), first-interview conversion and interview progression, so the scoring rules can be improved.</li>
+</ol>
+<p>It runs twice a week (Monday and Thursday). Controls include date validation, duplicate prevention, request validation on saved decisions, a block on duplicate CV requests, and a Failed status that points to the workflow execution. Stack: LinkedIn Jobs, Apify, n8n, OpenAI GPT-5, Google Sheets, Google Apps Script, Google Drive and a web dashboard.</p>
+<h2>The dashboard: operations, quality, insights and training</h2>
+<p>A web dashboard with separate views, connected to the data through n8n webhooks.</p>
+<ul>
+<li><strong>Operations.</strong> Prioritised and pending opportunities, Apply Now and No Application Planned lists, AI recommendations and explanations, my suitability assessments, CV generation and review status, application and interview tracking, weekly and historical views, next action and rejection reason.</li>
+<li><strong>Quality.</strong> APPLY precision, how many recommendations I have evaluated, suitable and unsuitable recommendations and the main reasons, weekly evolution of recommendation quality, application-to-interview conversion, interview progression, and diagnostics for duplicate and invalid records.</li>
+<li><strong>Training.</strong> The professional skill gaps identified by the AI and the gaps that recur across assessed opportunities, so I can see what to learn next. A personalised training plan is not automated yet.</li>
+<li><strong>Insights.</strong> Employer-response patterns and interview success, so I can see which kinds of applications get answers and progress.</li>
+<li><strong>Results over time.</strong> An execution-evolution view built to track volumes, average AI Score and CV Match, the APPLY, CONSIDER and SKIP split and cost per qualified opportunity.</li>
+</ul>
+<h2>Not built yet</h2>
+<p>Automated training plans, a SQL database for scalability and a conversational job-search agent are planned. Automatic application submission is deliberately not part of the design: the decision stays human.</p>
+<h2>Result</h2>
+<p>Between 20 August and 6 November 2026 (12 weeks), the system saved an estimated 19h55 of review time: 13h05 with the system against 33h00 to review manually, at 15 minutes each, the 132 offers that reach my review, about 60% less. The estimate covers only those 132 offers, with no extrapolation. The 13h05 includes 12 hours of my own review, 5 minutes of corrections and 1 hour of maintenance. These are time estimates that I confirmed myself, not a financial return.</p>
 <h2>Questions and answers</h2>
+<details><summary>How does the scoring work?</summary><p>GPT-5 scores each job from 0 to 100 on fit with my verified experience, with mandatory requirements taking precedence. APPLY needs at least 75, CONSIDER flags an unresolved requirement and SKIP is below 60. I make the final decision.</p></details>
 <details><summary>What does the AI Job Intelligence System do?</summary><p>It discovers, filters, de-duplicates and scores jobs with AI, prioritises them, reports on a dashboard, supports CV tailoring and emails an executive brief of the jobs prioritised for application.</p></details>
 <details><summary>Which tools does it use?</summary><p>Apify, n8n, OpenAI and Google Sheets, with AI scoring and automated email.</p></details>
+<details><summary>What results has it produced?</summary><p>Over 12 weeks (20 August to 6 November 2026) it saved an estimated 19h55 of review time, about 60%: 13h05 with the system against 33h00 to review manually the 132 offers that reach my review (no extrapolation). These are self-confirmed time estimates, not a financial return.</p></details>
 
 <p><a href="../../#projects">&larr; All projects</a></p>
 
 </main>
 <footer class="site"><div class="wrap">
-<p>Catia Clerigo &middot; Madrid, Spain &middot; <a href="https://www.linkedin.com/in/catiaclerigo/" rel="me">LinkedIn</a></p>
+<p>Catia Clerigo &middot; Madrid and Lisbon &middot; <a href="https://www.linkedin.com/in/catiaclerigo/" rel="me">LinkedIn</a></p>
 </div></footer>
 </body>
 </html>
