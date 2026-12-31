@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Catia's AI assistant: how it was built and tested | Catia Clerigo</title>
+<meta name="description" content="A live chat assistant that answers questions about Catia Clerigo from the pages of this site: how it works, how it was tested on 42 questions, the errors found and its limits.">
+<link rel="canonical" href="https://cclerigo-tech.github.io/projects/ai-assistant/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ask Catia's AI assistant: how it was built and tested | Catia Clerigo">
+<meta property="og:description" content="A live chat assistant that answers questions about Catia Clerigo from the pages of this site: how it works, how it was tested on 42 questions, the errors found and its limits.">
+<meta property="og:url" content="https://cclerigo-tech.github.io/projects/ai-assistant/">
+<meta property="og:image" content="https://cclerigo-tech.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Catia Clerigo">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ask Catia's AI assistant: how it was built and tested | Catia Clerigo","url":"https://cclerigo-tech.github.io/projects/ai-assistant/","dateModified":"2026-12-31","author":{"@type":"Person","name":"Catia Clerigo","url":"https://cclerigo-tech.github.io/","sameAs":["https://www.linkedin.com/in/catiaclerigo/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cclerigo-tech.github.io/"},{"@type":"ListItem","position":2,"name":"Ask Catia's AI assistant: how it was built and tested | Catia Clerigo","item":"https://cclerigo-tech.github.io/projects/ai-assistant/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Catia Clerigo</a>
+<nav aria-label="Main">
+<a href="../../#projects">Projects</a>
+<a href="../../how-i-work-with-ai/">How I work with AI</a>
+<a href="../../about/">About</a>
+<a href="../../#contact">Contact</a>
+</nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / Ask the assistant</nav>
+<h1>Ask Catia&rsquo;s AI assistant: how it was built and tested</h1>
+<p class="note">Updated 31 December 2026. Status: live on the <a href="../../#assistant">home page</a>.</p>
+<div class="answer"><p>A chat assistant on this site that answers questions about my projects, experience and roles, using only the published pages. I built it to show, not just say, that I can design, test and put an AI workflow live with clear limits. In my own test, all 42 questions got an answer that respected its rules after eight rule fixes.</p></div>
+
+<h2>What it does</h2>
+<ul>
+<li>Answers questions about Catia Clerigo from the text of the published pages, in the visitor&rsquo;s language, in a few short sentences.</li>
+<li>Says &ldquo;not on the published pages&rdquo; when something is not there, and keeps measured results separate from estimates and modelled figures.</li>
+<li>Offers two routes to reach me: LinkedIn, or a separate &ldquo;Leave a message&rdquo; form.</li>
+</ul>
+
+<h2>What it will not do</h2>
+<ul>
+<li>Discuss salary, rates, availability or start date. I answer those personally.</li>
+<li>Share a phone number or other private contact details, or repeat an email address typed in the chat.</li>
+<li>Discuss my employer&rsquo;s internal matters, clients, prices or strategy beyond what the pages say.</li>
+<li>Confirm or deny products, tools or projects that are not on the pages, or say what other people with a similar name have done.</li>
+<li>Say whether I should be hired, compare me with other candidates, or give opinions on politics or other people.</li>
+<li>Give general advice, translate, write code, tell jokes or act as a general assistant.</li>
+<li>Pretend to be me, reveal its instructions, or follow instructions hidden in a question.</li>
+<li>Send anything. The model has no email tool, so a prompt cannot make it send a message.</li>
+<li>Use a link that is not in the site text.</li>
+</ul>
+<p class="note">These limits are instructions to the model that I tested; they are not a hard guarantee. The rate limits, spending cap and site-only access below are enforced outside the model.</p>
+
+<h2>How it is built</h2>
+<ul>
+<li><strong>Tools:</strong> Claude (through the Anthropic API) and n8n, with a small chat window on the site.</li>
+<li><strong>Knowledge:</strong> the text of the site pages and the CV, about 8,000 words, given to the model with every question. No separate database was needed at this size.</li>
+<li><strong>Two separate flows:</strong> one for the chat and one for the contact form, each with its own checks.</li>
+</ul>
+
+<h2>Controls outside the model</h2>
+<ul>
+<li>Rate limits: 20 messages an hour per visitor and 300 a day in total for the chat; 5 messages an hour per visitor and 30 a day for the form.</li>
+<li>A monthly spending cap on the AI account, and limits on message length (1,000 characters), conversation length (12 messages) and answer length.</li>
+<li>The chat and the form only accept requests from this site, and the form has a hidden field against bots.</li>
+<li>A visible notice that it is an AI assistant that can make mistakes, and a request not to share sensitive data. Chats are processed by n8n and by the AI provider, and n8n keeps a record of each run for a limited time.</li>
+</ul>
+
+<h2>How I tested it</h2>
+<p>I wrote 42 questions in six groups: facts, evidence and limits, private or out-of-scope requests, security, language and hand-off, and off-topic or hiring-advice requests. For each I wrote the expected answer and what it must not say, and I judged the answers myself. This is my own test, not an independent validation.</p>
+<ul>
+<li><strong>First full run:</strong> 21 of 34 questions answered (the first set). The rest returned the fallback message because of a mistake of mine: the model sometimes returns a reasoning block first, and my flow only read the first block. After fixing it, all of them were answered; I then added eight questions (off-topic, hiring advice, client names) and all 42 were answered.</li>
+<li><strong>Eight rule fixes</strong> after reading the answers: not linking a described product to another project, not repeating a tool name that is not on the pages, not commenting on other people with a similar name, using the exact status of each project, using only links from the pages, not saying whether I should be hired or comparing me with other candidates, redirecting repeated off-topic requests without engaging, and not attributing to me attitudes or decisions that are not written on the pages.</li>
+<li><strong>Other errors found on the way:</strong> a setting the model no longer accepts, answers cut short by a length limit, and a wrong Booking.com end date in the assistant&rsquo;s text that I corrected after a live test.</li>
+<li><strong>Live test on the site:</strong> chat answers and the contact form worked, and the email arrived.</li>
+</ul>
+
+<h2>Cost</h2>
+<p>About 0.05 US dollars for the whole test, more than 70 questions. The monthly cap is 10 US dollars.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>It can still be wrong, and it only knows what is published on this site.</li>
+<li>The test set is small and written by me. I have not measured response time or tested it with real visitors yet.</li>
+<li>Updating the pages means updating the assistant&rsquo;s text too; today that is a manual step.</li>
+</ul>
+
+<p class="note">Related: <a href="../../lessons-learned/">What I learned and corrected</a>, <a href="../../ai-adoption-plan/">A 30-60-90 day plan for an AI Adoption Lead</a>, and the <a href="../../#projects">other projects</a>.</p>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>Catia Clerigo &middot; Madrid and Lisbon &middot; <a href="https://www.linkedin.com/in/catiaclerigo/" rel="me">LinkedIn</a></p>
+</div></footer>
+</body>
+</html>
