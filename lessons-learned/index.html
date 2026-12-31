@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I learned and corrected | Catia Clerigo</title>
+<meta name="description" content="What did not work at first in my AI projects, what I changed and what I would do differently: email accuracy 86% against a 95% target, and errors found building the assistant on this site.">
+<link rel="canonical" href="https://cclerigo-tech.github.io/lessons-learned/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What I learned and corrected | Catia Clerigo">
+<meta property="og:description" content="What did not work at first in my AI projects, what I changed and what I would do differently: email accuracy 86% against a 95% target, and errors found building the assistant on this site.">
+<meta property="og:url" content="https://cclerigo-tech.github.io/lessons-learned/">
+<meta property="og:image" content="https://cclerigo-tech.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Catia Clerigo">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What I learned and corrected | Catia Clerigo","url":"https://cclerigo-tech.github.io/lessons-learned/","dateModified":"2026-12-30","author":{"@type":"Person","name":"Catia Clerigo","url":"https://cclerigo-tech.github.io/","sameAs":["https://www.linkedin.com/in/catiaclerigo/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cclerigo-tech.github.io/"},{"@type":"ListItem","position":2,"name":"What I learned and corrected | Catia Clerigo","item":"https://cclerigo-tech.github.io/lessons-learned/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../">Catia Clerigo</a>
+<nav aria-label="Main">
+<a href="../#projects">Projects</a>
+<a href="../how-i-work-with-ai/">How I work with AI</a>
+<a href="../about/">About</a>
+<a href="../#contact">Contact</a>
+</nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / What I learned and corrected</nav>
+<h1>What I learned and corrected</h1>
+<p class="note">Updated 30 December 2026. Short notes on what did not work at first, what I changed and what I would do next.</p>
+<div class="answer"><p>The projects on this site were not right the first time. The email workflow classified badly at the start and improved with human corrections. Here is what I changed and what is still missing, with the numbers I can stand behind.</p></div>
+
+<h2>Email categorisation: 86% against a 95% target</h2>
+<ul>
+<li><strong>What happened:</strong> the agent did not classify correctly from the start. It improved as people reviewed its work and I turned their corrections into new rules in its instructions.</li>
+<li><strong>Where it stands:</strong> 86% accuracy on 100+ real emails, against a 95% target, still operational with human review.</li>
+<li><strong>What is next:</strong> keep refining the rules so the system adapts enough for errors to stay to a minimum.</li>
+<li><strong>Not published:</strong> the starting accuracy, because I did not record it.</li>
+</ul>
+
+<h2>The assistant on this site: two real errors</h2>
+<ul>
+<li><strong>A setting the model no longer accepts:</strong> the first version failed because I sent a parameter that this model rejects. The fix was to remove it.</li>
+<li><strong>Too many requests at once:</strong> some test questions came back empty. I added retries and spacing, and raised the answer length after finding answers cut short.</li>
+</ul>
+
+<h2>What I would do differently</h2>
+<ul>
+<li>Record the starting accuracy before the first run of any workflow.</li>
+<li>Define the evaluation questions and the target before building, not after.</li>
+<li>Check the data first, because no amount of tuning replaces the right base data.</li>
+<li>Keep human approval on every decision that matters, and keep a record of what each agent does.</li>
+</ul>
+
+<p class="note">Related: <a href="../ai-adoption-plan/">A 30-60-90 day plan for an AI Adoption Lead</a>, <a href="../how-i-work-with-ai/">How I work with AI</a>, and the <a href="../#projects">projects</a>.</p>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>Catia Clerigo &middot; Madrid and Lisbon &middot; <a href="https://www.linkedin.com/in/catiaclerigo/" rel="me">LinkedIn</a></p>
+</div></footer>
+</body>
+</html>
